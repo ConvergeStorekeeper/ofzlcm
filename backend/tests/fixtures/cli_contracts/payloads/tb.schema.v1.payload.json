@@ -1,0 +1,2125 @@
+{
+  "schema_version": "tb.schema/1",
+  "envelope_version": "1.0",
+  "stability": "stable",
+  "command": "schema",
+  "as_of": null,
+  "generated_at": "2026-11-06T15:00:00+00:00",
+  "data": {
+    "envelope_version": "1.0",
+    "compatibility_policy": {
+      "envelope_version": "1.0",
+      "additive_changes": "allowed_in_same_major_version",
+      "breaking_changes": "require_major_version_bump",
+      "deprecation_retention_major_versions": 1,
+      "stability_levels": {
+        "stable": "Fields and enum codes are locked by golden schema fixtures; breaking changes require a major schema_version bump (/2) and 1 major version deprecation window.",
+        "experimental": "Validates against its own `tb schema <cmd>` contract, but volatile fields may evolve before promotion to stable without locking rigid payload fixtures."
+      },
+      "enum_representation": {
+        "shape": {
+          "code": "ascii_snake_case",
+          "label": "display_label"
+        },
+        "null_semantics": "Null scalar values map strictly to null (never fabricated codes).",
+        "legacy_scalars": "Retained unchanged for at least 1 major version."
+      }
+    },
+    "commands": [
+      {
+        "command": "snapshot market",
+        "schema_version": "tb.market/1",
+        "stability": "stable",
+        "aliases": [
+          "market",
+          "snapshot market"
+        ],
+        "summary": "客观市场状态、风险三渠道、管道摘要、读数、XL 板块与期货持仓快照",
+        "stability_enum": {
+          "code": "stable",
+          "label": "稳定契约"
+        }
+      },
+      {
+        "command": "snapshot breadth",
+        "schema_version": "tb.breadth/1",
+        "stability": "stable",
+        "aliases": [
+          "breadth",
+          "snapshot breadth"
+        ],
+        "summary": "SP500 内部市场广度（>=95% 门禁）、核心宽基与大小盘/攻防结构比值",
+        "stability_enum": {
+          "code": "stable",
+          "label": "稳定契约"
+        }
+      },
+      {
+        "command": "snapshot volatility",
+        "schema_version": "tb.volatility/1",
+        "stability": "stable",
+        "aliases": [
+          "volatility",
+          "snapshot volatility"
+        ],
+        "summary": "CBOE 期权 IV 曲线与分位、信用流动性、资金管道与核心 ETF 大单代理",
+        "stability_enum": {
+          "code": "stable",
+          "label": "稳定契约"
+        }
+      },
+      {
+        "command": "snapshot sectors",
+        "schema_version": "tb.sectors/1",
+        "stability": "stable",
+        "aliases": [
+          "sectors",
+          "snapshot sectors"
+        ],
+        "summary": "标准 11 板块、17 核心赛道与 7 风格相对强弱、RRG 象限轨迹与伸展分位",
+        "stability_enum": {
+          "code": "stable",
+          "label": "稳定契约"
+        }
+      },
+      {
+        "command": "snapshot holdings",
+        "schema_version": "tb.holdings/1",
+        "stability": "stable",
+        "aliases": [
+          "holdings",
+          "snapshot holdings"
+        ],
+        "summary": "公开 ETF 成分权重只读快照导出（不含任何个人持仓权重）",
+        "stability_enum": {
+          "code": "stable",
+          "label": "稳定契约"
+        }
+      },
+      {
+        "command": "valuation facts",
+        "schema_version": "tb.valuation.facts/1",
+        "stability": "stable",
+        "aliases": [
+          "valuation facts",
+          "facts"
+        ],
+        "summary": "无状态观察池估值事实、4 类商业模式倍数分位、财务质检与 EPS 修正",
+        "stability_enum": {
+          "code": "stable",
+          "label": "稳定契约"
+        }
+      },
+      {
+        "command": "valuation calc",
+        "schema_version": "tb.valuation.calc/1",
+        "stability": "stable",
+        "aliases": [
+          "valuation calc",
+          "calc"
+        ],
+        "summary": "纯函数无状态估值三情景与敏感性矩阵反算",
+        "stability_enum": {
+          "code": "stable",
+          "label": "稳定契约"
+        }
+      },
+      {
+        "command": "valuation dossier list",
+        "schema_version": "tb.valuation.dossier.list/1",
+        "stability": "stable",
+        "aliases": [
+          "valuation dossier list",
+          "dossier list"
+        ],
+        "summary": "已发布估值研究档案列表与实时空间/触发状态",
+        "stability_enum": {
+          "code": "stable",
+          "label": "稳定契约"
+        }
+      },
+      {
+        "command": "valuation dossier get",
+        "schema_version": "tb.valuation.dossier.get/1",
+        "stability": "stable",
+        "aliases": [
+          "valuation dossier get",
+          "dossier get"
+        ],
+        "summary": "指定个股估值研究档案全文与实时重算视图",
+        "stability_enum": {
+          "code": "stable",
+          "label": "稳定契约"
+        }
+      },
+      {
+        "command": "valuation dossier history",
+        "schema_version": "tb.valuation.dossier.history/1",
+        "stability": "stable",
+        "aliases": [
+          "valuation dossier history",
+          "dossier history"
+        ],
+        "summary": "指定个股估值研究档案历史版本索引",
+        "stability_enum": {
+          "code": "stable",
+          "label": "稳定契约"
+        }
+      },
+      {
+        "command": "valuation dossier validate",
+        "schema_version": "tb.valuation.dossier.validate/1",
+        "stability": "stable",
+        "aliases": [
+          "valuation dossier validate",
+          "dossier validate"
+        ],
+        "summary": "无状态校验并试算本地 dossier/1 JSON 文件",
+        "stability_enum": {
+          "code": "stable",
+          "label": "稳定契约"
+        }
+      },
+      {
+        "command": "legacy check",
+        "schema_version": "tb.legacy.check/1",
+        "stability": "stable",
+        "aliases": [
+          "legacy check",
+          "legacy"
+        ],
+        "summary": "严格只读（mode=ro）核查本地可选历史数据源覆盖率与重叠一致性",
+        "stability_enum": {
+          "code": "stable",
+          "label": "稳定契约"
+        }
+      },
+      {
+        "command": "warm",
+        "schema_version": "tb.warm/1",
+        "stability": "stable",
+        "aliases": [
+          "warm"
+        ],
+        "summary": "通过本机回环 HTTP 串行预热全站页面与状态缓存",
+        "stability_enum": {
+          "code": "stable",
+          "label": "稳定契约"
+        }
+      },
+      {
+        "command": "momentum scan",
+        "schema_version": "tb.momentum.scan/1",
+        "stability": "experimental",
+        "aliases": [
+          "momentum",
+          "momentum scan"
+        ],
+        "summary": "v4/v5 质量动量榜、机构卫生过滤与周度增量发现（实验契约）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "event-backtest",
+        "schema_version": "tb.event_backtest/1",
+        "stability": "experimental",
+        "aliases": [
+          "event-backtest",
+          "events"
+        ],
+        "summary": "声明式点时事件流前瞻回测与实时判定（实验契约）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "strategy backtest",
+        "schema_version": "tb.strategy.backtest/1",
+        "stability": "experimental",
+        "aliases": [
+          "strategy backtest",
+          "strategy-backtest"
+        ],
+        "summary": "声明式策略 Dev 描述性回测（严格只读、物理截断于 OOS 封存日之前，实验契约）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "strategy signal",
+        "schema_version": "tb.strategy.signal/1",
+        "stability": "experimental",
+        "aliases": [
+          "strategy signal",
+          "strategy-signal"
+        ],
+        "summary": "读取策略目标暴露信号 target_exposure/1（严格只读，data 与 HTTP /signal 规范 JSON 逐字节等价，实验契约）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "data status",
+        "schema_version": "tb.data.status/1",
+        "stability": "experimental",
+        "aliases": [
+          "data status",
+          "status"
+        ],
+        "summary": "查询数据库 generation、as_of 与数据集分组新鲜度摘要（双通道 --db / --api，v4 控制面）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "data stale",
+        "schema_version": "tb.data.stale/1",
+        "stability": "experimental",
+        "aliases": [
+          "data stale",
+          "stale"
+        ],
+        "summary": "查询全部滞后、隔离或缺失数据集明细（支持 --group 过滤与双通道 --db / --api）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "ledger verify",
+        "schema_version": "tb.ledger.verify/1",
+        "stability": "experimental",
+        "aliases": [
+          "ledger verify",
+          "ledger"
+        ],
+        "summary": "校验 event_trials 与 strategy_trials 四触发器哈希链及分红覆盖完整性（异常退出码 21）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "math metrics",
+        "schema_version": "tb.math.metrics/1",
+        "stability": "experimental",
+        "aliases": [
+          "math metrics"
+        ],
+        "summary": "无状态计算 MinTRL、水下时长 TUW、历史/修正 VaR-ES 与波动率拖累",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "math factors",
+        "schema_version": "tb.math.factors/1",
+        "stability": "experimental",
+        "aliases": [
+          "math factors"
+        ],
+        "summary": "无状态计算 Newey-West HAC 多因子 OLS 归因与特质 Alpha",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "math vol",
+        "schema_version": "tb.math.vol/1",
+        "stability": "experimental",
+        "aliases": [
+          "math vol"
+        ],
+        "summary": "无状态计算严格因果 EWMA、GARCH(1,1) 与波动率拖累",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "math cov",
+        "schema_version": "tb.math.cov/1",
+        "stability": "experimental",
+        "aliases": [
+          "math cov"
+        ],
+        "summary": "无状态计算 Ledoit-Wolf 收缩协方差与相关矩阵",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "math pca",
+        "schema_version": "tb.math.pca/1",
+        "stability": "experimental",
+        "aliases": [
+          "math pca"
+        ],
+        "summary": "无状态计算跨资产 PCA、有效独立下注数 N_eff 与吸收率",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "math stationarity",
+        "schema_version": "tb.math.stationarity/1",
+        "stability": "experimental",
+        "aliases": [
+          "math stationarity"
+        ],
+        "summary": "无状态计算序列平稳性（ADF、OU/AR(1) 半衰期）与自相关（ACF、Ljung-Box）诊断",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "math regime-matrix",
+        "schema_version": "tb.math.regime_matrix/1",
+        "stability": "experimental",
+        "aliases": [
+          "math regime-matrix"
+        ],
+        "summary": "无状态计算 4 档波动状态稳定性矩阵与可选跨资产稳健热力图（未晋升严格截断 Dev）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "math cross-asset",
+        "schema_version": "tb.math.cross_asset/1",
+        "stability": "experimental",
+        "aliases": [
+          "math cross-asset"
+        ],
+        "summary": "计算跨资产 ETF 的 PCA、Ledoit-Wolf 相关矩阵与因果波动率面板",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "simulate run",
+        "schema_version": "tb.simulate.run/1",
+        "stability": "experimental",
+        "aliases": [
+          "simulate run"
+        ],
+        "summary": "运行确定性非高斯蒙特卡洛模拟（支持 5 引擎与 --save 去重持久化）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "simulate list",
+        "schema_version": "tb.simulate.list/1",
+        "stability": "experimental",
+        "aliases": [
+          "simulate list"
+        ],
+        "summary": "列出已持久化的蒙特卡洛模拟快照（simulation_runs）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "simulate get",
+        "schema_version": "tb.simulate.get/1",
+        "stability": "experimental",
+        "aliases": [
+          "simulate get"
+        ],
+        "summary": "读取单条蒙特卡洛模拟快照详情",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "simulate compare",
+        "schema_version": "tb.simulate.compare/1",
+        "stability": "experimental",
+        "aliases": [
+          "simulate compare"
+        ],
+        "summary": "对比两条蒙特卡洛模拟快照的分位数与尾险差异（B - A）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "data refresh",
+        "schema_version": "tb.data.refresh/1",
+        "stability": "experimental",
+        "aliases": [
+          "data refresh"
+        ],
+        "summary": "刷新核心跟踪标的、宏观、IV 与持仓数据（支持 --dry-run 与双通道）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "data sync-symbols",
+        "schema_version": "tb.data.sync_symbols/1",
+        "stability": "experimental",
+        "aliases": [
+          "data sync-symbols"
+        ],
+        "summary": "按需校验并补拉 1..5 只个股的日线/EDGAR/财报日历",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "data sync-spx",
+        "schema_version": "tb.data.sync_spx/1",
+        "stability": "experimental",
+        "aliases": [
+          "data sync-spx"
+        ],
+        "summary": "增量刷新 SP500 成分与自定义主题篮子日线",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "data catchup",
+        "schema_version": "tb.data.catchup/1",
+        "stability": "experimental",
+        "aliases": [
+          "data catchup"
+        ],
+        "summary": "幂等补拉滞后或超 SLA 数据集",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "data sync-weekly",
+        "schema_version": "tb.data.sync_weekly/1",
+        "stability": "experimental",
+        "aliases": [
+          "data sync-weekly"
+        ],
+        "summary": "周度刷新任务：COT、公开 ETF 成分、EDGAR、Shiller 与分红",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "data sync-fundamentals",
+        "schema_version": "tb.data.sync_fundamentals/1",
+        "stability": "experimental",
+        "aliases": [
+          "data sync-fundamentals"
+        ],
+        "summary": "刷新观察池或指定个股 SEC EDGAR（或 FMP）基本面",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "data sync-dividends",
+        "schema_version": "tb.data.sync_dividends/1",
+        "stability": "experimental",
+        "aliases": [
+          "data sync-dividends"
+        ],
+        "summary": "同步拆股复权现金分红事实与覆盖区间（Yahoo v8）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "data sync-flows",
+        "schema_version": "tb.data.sync_flows/1",
+        "stability": "experimental",
+        "aliases": [
+          "data sync-flows"
+        ],
+        "summary": "抓取盘中大单/主动流向代理快照",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "watchlist list",
+        "schema_version": "tb.watchlist.list/1",
+        "stability": "experimental",
+        "aliases": [
+          "watchlist list"
+        ],
+        "summary": "列出指数与观察池名单（零个人持仓权重）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "watchlist add",
+        "schema_version": "tb.watchlist.add/1",
+        "stability": "experimental",
+        "aliases": [
+          "watchlist add"
+        ],
+        "summary": "添加个股至观察池（支持 --if-not-exists / --sync，严禁 --holding）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "watchlist star",
+        "schema_version": "tb.watchlist.star/1",
+        "stability": "experimental",
+        "aliases": [
+          "watchlist star"
+        ],
+        "summary": "设置或取消观察池标的标星",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "watchlist remove",
+        "schema_version": "tb.watchlist.remove/1",
+        "stability": "experimental",
+        "aliases": [
+          "watchlist remove"
+        ],
+        "summary": "从观察池移除标的（支持 --if-exists 幂等重放）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "market sector",
+        "schema_version": "tb.market.sector/1",
+        "stability": "experimental",
+        "aliases": [
+          "market sector"
+        ],
+        "summary": "查询单个板块/主题的 RRG 轨迹、成分分层与资金流详情",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "valuation history",
+        "schema_version": "tb.valuation.history/1",
+        "stability": "experimental",
+        "aliases": [
+          "valuation history"
+        ],
+        "summary": "查询个股点时 PE/PS/PB/EV-Sales 5 年历史倍数序列",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "valuation dossier put",
+        "schema_version": "tb.valuation.dossier.put/1",
+        "stability": "experimental",
+        "aliases": [
+          "valuation dossier put",
+          "dossier put"
+        ],
+        "summary": "发布或更新个股估值研究档案（支持 --if-match 乐观锁与 --dry-run）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "valuation dossier archive",
+        "schema_version": "tb.valuation.dossier.archive/1",
+        "stability": "experimental",
+        "aliases": [
+          "valuation dossier archive",
+          "dossier archive"
+        ],
+        "summary": "软归档个股估值研究档案（物理清除需 --purge --confirm-purge）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "events catalog",
+        "schema_version": "tb.events.catalog/1",
+        "stability": "experimental",
+        "aliases": [
+          "events catalog"
+        ],
+        "summary": "列出声明式事件可用读数、状态与目标标的目录",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "events list",
+        "schema_version": "tb.events.list/1",
+        "stability": "experimental",
+        "aliases": [
+          "events list"
+        ],
+        "summary": "列出事件版本与实时 FDR / 晋升门控状态（默认隐藏 archived）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "events get",
+        "schema_version": "tb.events.get/1",
+        "stability": "experimental",
+        "aliases": [
+          "events get"
+        ],
+        "summary": "读取单个事件版本详情与实时 OOS 检验状态",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "events radar",
+        "schema_version": "tb.events.radar/1",
+        "stability": "experimental",
+        "aliases": [
+          "events radar"
+        ],
+        "summary": "读取三层事件雷达与正交共振面板",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "events timeline",
+        "schema_version": "tb.events.timeline/1",
+        "stability": "experimental",
+        "aliases": [
+          "events timeline"
+        ],
+        "summary": "读取事件历史时间线与周期统计",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "events create",
+        "schema_version": "tb.events.create/1",
+        "stability": "experimental",
+        "aliases": [
+          "events create"
+        ],
+        "summary": "创建新声明式事件草稿版本",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "events backtest",
+        "schema_version": "tb.events.backtest/1",
+        "stability": "experimental",
+        "aliases": [
+          "events backtest"
+        ],
+        "summary": "对已存事件运行 Dev 描述性回测并写入报告快照",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "events explore",
+        "schema_version": "tb.events.explore/1",
+        "stability": "experimental",
+        "aliases": [
+          "events explore"
+        ],
+        "summary": "运行事件 Protocol v2 Dev 探索试验并入账 event_trials",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "events promote-check",
+        "schema_version": "tb.events.promote_check/1",
+        "stability": "experimental",
+        "aliases": [
+          "events promote-check"
+        ],
+        "summary": "执行受门控的事件 OOS 晋升检验（需 --confirm-oos-peek 与 --expected-peeks-used）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "events publish",
+        "schema_version": "tb.events.publish/1",
+        "stability": "experimental",
+        "aliases": [
+          "events publish"
+        ],
+        "summary": "将通过晋升检验的事件挂出至总览（需 --confirm-publish）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "events unpublish",
+        "schema_version": "tb.events.unpublish/1",
+        "stability": "experimental",
+        "aliases": [
+          "events unpublish"
+        ],
+        "summary": "下线已挂出事件",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "events archive",
+        "schema_version": "tb.events.archive/1",
+        "stability": "experimental",
+        "aliases": [
+          "events archive"
+        ],
+        "summary": "软归档非挂出态事件（保留不可篡改账本，绝不删行）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "events trials",
+        "schema_version": "tb.events.trials/1",
+        "stability": "experimental",
+        "aliases": [
+          "events trials"
+        ],
+        "summary": "查询 event_trials 不可篡改账本与实时 BH-FDR 汇总",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "strategies list",
+        "schema_version": "tb.strategies.list/1",
+        "stability": "experimental",
+        "aliases": [
+          "strategies list"
+        ],
+        "summary": "列出策略版本与实时晋升门控状态（默认隐藏 archived）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "strategies get",
+        "schema_version": "tb.strategies.get/1",
+        "stability": "experimental",
+        "aliases": [
+          "strategies get"
+        ],
+        "summary": "读取单个策略版本详情与 OOS 检验状态",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "strategies create",
+        "schema_version": "tb.strategies.create/1",
+        "stability": "experimental",
+        "aliases": [
+          "strategies create"
+        ],
+        "summary": "创建新 strategy/1 策略草稿版本",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "strategies backtest",
+        "schema_version": "tb.strategies.backtest/1",
+        "stability": "experimental",
+        "aliases": [
+          "strategies backtest"
+        ],
+        "summary": "本地只读 Dev 描述性策略回测（支持 ID / spec_hash / key / JSON 文件）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "strategies explore",
+        "schema_version": "tb.strategies.explore/1",
+        "stability": "experimental",
+        "aliases": [
+          "strategies explore"
+        ],
+        "summary": "运行策略 Dev 探索试验并入账 strategy_trials",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "strategies promote-check",
+        "schema_version": "tb.strategies.promote_check/1",
+        "stability": "experimental",
+        "aliases": [
+          "strategies promote-check"
+        ],
+        "summary": "执行受门控的策略 OOS 晋升检验（需 --confirm-oos-peek 与 --expected-peeks-used）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "strategies promote",
+        "schema_version": "tb.strategies.promote/1",
+        "stability": "experimental",
+        "aliases": [
+          "strategies promote"
+        ],
+        "summary": "晋升已通过检验的策略（需 --confirm-publish）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "strategies unpublish",
+        "schema_version": "tb.strategies.unpublish/1",
+        "stability": "experimental",
+        "aliases": [
+          "strategies unpublish"
+        ],
+        "summary": "下线已晋升策略",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "strategies archive",
+        "schema_version": "tb.strategies.archive/1",
+        "stability": "experimental",
+        "aliases": [
+          "strategies archive"
+        ],
+        "summary": "软归档非晋升态策略（保留不可篡改账本与 no-delete 触发器，绝不删行）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "strategies signal",
+        "schema_version": "tb.strategies.signal/1",
+        "stability": "experimental",
+        "aliases": [
+          "strategies signal"
+        ],
+        "summary": "读取策略目标暴露只读信号 target_exposure/1（双通道 --db / --api）",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "strategies trials",
+        "schema_version": "tb.strategies.trials/1",
+        "stability": "experimental",
+        "aliases": [
+          "strategies trials"
+        ],
+        "summary": "查询 strategy_trials 不可篡改账本与实时 BH-FDR 汇总",
+        "stability_enum": {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      },
+      {
+        "command": "schema",
+        "schema_version": "tb.schema/1",
+        "stability": "stable",
+        "aliases": [
+          "schema",
+          "schema list"
+        ],
+        "summary": "离线查询全部 tb CLI 命令契约目录、版本与稳定性级别",
+        "stability_enum": {
+          "code": "stable",
+          "label": "稳定契约"
+        }
+      }
+    ],
+    "enum_registries": {
+      "breadth_gate_status": [
+        {
+          "code": "passed",
+          "label": "达标"
+        },
+        {
+          "code": "blocked",
+          "label": "阻断"
+        }
+      ],
+      "business_model": [
+        {
+          "code": "growth",
+          "label": "成熟盈利成长"
+        },
+        {
+          "code": "cycle",
+          "label": "强周期"
+        },
+        {
+          "code": "saas_capex",
+          "label": "高增软件/高CapEx"
+        },
+        {
+          "code": "new",
+          "label": "新股/前瞻成长"
+        }
+      ],
+      "calc_method": [
+        {
+          "code": "forward_pe",
+          "label": "远期市盈率"
+        },
+        {
+          "code": "ev_sales",
+          "label": "EV/营收"
+        },
+        {
+          "code": "ev_ebitda",
+          "label": "EV/EBITDA"
+        },
+        {
+          "code": "pb",
+          "label": "市净率"
+        },
+        {
+          "code": "faded_dcf",
+          "label": "衰减DCF"
+        }
+      ],
+      "cli_transport": [
+        {
+          "code": "db",
+          "label": "直连只读 SQLite"
+        },
+        {
+          "code": "api",
+          "label": "HTTP JSON API"
+        }
+      ],
+      "contract_stability": [
+        {
+          "code": "stable",
+          "label": "稳定契约"
+        },
+        {
+          "code": "experimental",
+          "label": "实验契约"
+        }
+      ],
+      "dossier_capital_structure": [
+        {
+          "code": "live",
+          "label": "实时资本结构"
+        },
+        {
+          "code": "pinned",
+          "label": "锁定资本结构"
+        }
+      ],
+      "dossier_catalyst_skew": [
+        {
+          "code": "up",
+          "label": "偏上行"
+        },
+        {
+          "code": "down",
+          "label": "偏下行"
+        },
+        {
+          "code": "binary",
+          "label": "双向事件"
+        }
+      ],
+      "dossier_evidence_kind": [
+        {
+          "code": "filing",
+          "label": "监管披露"
+        },
+        {
+          "code": "transcript",
+          "label": "业绩会纪要"
+        },
+        {
+          "code": "dataset",
+          "label": "数据集"
+        },
+        {
+          "code": "article",
+          "label": "研究文章"
+        },
+        {
+          "code": "model",
+          "label": "测算模型"
+        }
+      ],
+      "dossier_freshness_state": [
+        {
+          "code": "fresh",
+          "label": "新鲜"
+        },
+        {
+          "code": "review_due",
+          "label": "待复核"
+        },
+        {
+          "code": "stale",
+          "label": "过期"
+        }
+      ],
+      "dossier_peer_metric_source": [
+        {
+          "code": "live",
+          "label": "实时库内"
+        },
+        {
+          "code": "authored",
+          "label": "研究引用"
+        },
+        {
+          "code": "missing",
+          "label": "缺失"
+        }
+      ],
+      "dossier_peer_role": [
+        {
+          "code": "direct",
+          "label": "直接对标"
+        },
+        {
+          "code": "adjacent",
+          "label": "相邻赛道"
+        },
+        {
+          "code": "aspirational",
+          "label": "标杆参照"
+        }
+      ],
+      "dossier_status": [
+        {
+          "code": "active",
+          "label": "生效"
+        },
+        {
+          "code": "superseded",
+          "label": "已替代"
+        },
+        {
+          "code": "archived",
+          "label": "已归档"
+        }
+      ],
+      "dossier_trigger_effect": [
+        {
+          "code": "rerate_up",
+          "label": "上修"
+        },
+        {
+          "code": "rerate_down",
+          "label": "下修"
+        },
+        {
+          "code": "invalidate",
+          "label": "失效"
+        }
+      ],
+      "dossier_trigger_state": [
+        {
+          "code": "fired",
+          "label": "已触发"
+        },
+        {
+          "code": "armed",
+          "label": "待命"
+        },
+        {
+          "code": "unknown",
+          "label": "未知"
+        },
+        {
+          "code": "review_due",
+          "label": "待复核"
+        },
+        {
+          "code": "manual",
+          "label": "人工"
+        }
+      ],
+      "drop_reason": [
+        {
+          "code": "excluded_by_v4_filter",
+          "label": "未过基础过滤"
+        },
+        {
+          "code": "excluded_by_sector_or_subindustry",
+          "label": "板块/子行业排除"
+        },
+        {
+          "code": "excluded_by_missing_data",
+          "label": "数据缺失剔除"
+        },
+        {
+          "code": "excluded_by_market_cap",
+          "label": "市值低于门槛"
+        },
+        {
+          "code": "excluded_by_vol_or_gap",
+          "label": "波动/跳空/ATR超限"
+        },
+        {
+          "code": "excluded_by_fundamental",
+          "label": "SEC基本面未达标"
+        },
+        {
+          "code": "excluded_by_sector_cap",
+          "label": "单板块席位上限"
+        },
+        {
+          "code": "rank_below_top",
+          "label": "排名跌出前N"
+        },
+        {
+          "code": "not_scored",
+          "label": "未入围评分池"
+        }
+      ],
+      "earnings_status": [
+        {
+          "code": "clear",
+          "label": "安全"
+        },
+        {
+          "code": "blackout",
+          "label": "黑窗"
+        },
+        {
+          "code": "unknown",
+          "label": "未知"
+        }
+      ],
+      "episode_stats_status": [
+        {
+          "code": "insufficient_episodes",
+          "label": "样本不足"
+        },
+        {
+          "code": "not_significant",
+          "label": "未达显著"
+        },
+        {
+          "code": "notable",
+          "label": "历史偏离显著"
+        }
+      ],
+      "event_control_mode": [
+        {
+          "code": "non_triggered",
+          "label": "非触发日全样本"
+        },
+        {
+          "code": "condition_subset",
+          "label": "条件子集对照"
+        }
+      ],
+      "event_gate_direction": [
+        {
+          "code": "better",
+          "label": "优于对照"
+        },
+        {
+          "code": "worse",
+          "label": "差于对照"
+        }
+      ],
+      "event_gate_metric": [
+        {
+          "code": "return",
+          "label": "收益中位数"
+        },
+        {
+          "code": "drawdown",
+          "label": "回撤中位数"
+        }
+      ],
+      "event_gate_status": [
+        {
+          "code": "passed",
+          "label": "通过"
+        },
+        {
+          "code": "failed",
+          "label": "未通过"
+        }
+      ],
+      "event_prompt_status": [
+        {
+          "code": "triggered",
+          "label": "已触发"
+        },
+        {
+          "code": "not_triggered",
+          "label": "未触发"
+        },
+        {
+          "code": "data_incomplete",
+          "label": "数据未齐"
+        }
+      ],
+      "freshness_group_state": [
+        {
+          "code": "ok",
+          "label": "正常"
+        },
+        {
+          "code": "late",
+          "label": "滞后"
+        }
+      ],
+      "freshness_item_state": [
+        {
+          "code": "stale",
+          "label": "滞后"
+        },
+        {
+          "code": "quarantined",
+          "label": "已隔离"
+        },
+        {
+          "code": "missing",
+          "label": "缺失"
+        }
+      ],
+      "funding_state": [
+        {
+          "code": "ample",
+          "label": "充裕"
+        },
+        {
+          "code": "tightening",
+          "label": "边际收紧"
+        },
+        {
+          "code": "stressed",
+          "label": "承压"
+        },
+        {
+          "code": "unknown",
+          "label": "数据不足"
+        }
+      ],
+      "holdings_coverage_status": [
+        {
+          "code": "partial_top_holdings",
+          "label": "部分前N大成分"
+        },
+        {
+          "code": "full_holdings",
+          "label": "完整成分"
+        }
+      ],
+      "iv_curve_regime": [
+        {
+          "code": "contango",
+          "label": "正向升水"
+        },
+        {
+          "code": "flat",
+          "label": "平坦"
+        },
+        {
+          "code": "backwardation",
+          "label": "倒挂"
+        },
+        {
+          "code": "unknown",
+          "label": "数据不足"
+        }
+      ],
+      "ledger_verify_status": [
+        {
+          "code": "ok",
+          "label": "校验通过"
+        },
+        {
+          "code": "corrupt",
+          "label": "账本损坏"
+        }
+      ],
+      "legacy_source_status": [
+        {
+          "code": "ready",
+          "label": "可读"
+        },
+        {
+          "code": "unreadable",
+          "label": "不可读"
+        },
+        {
+          "code": "missing",
+          "label": "缺失"
+        }
+      ],
+      "leverage_sign_state": [
+        {
+          "code": "tight_stress",
+          "label": "杠杆紧绷"
+        },
+        {
+          "code": "loose_expansion",
+          "label": "杠杆宽松"
+        },
+        {
+          "code": "neutral",
+          "label": "中性"
+        },
+        {
+          "code": "unknown",
+          "label": "数据不足"
+        }
+      ],
+      "margin_trend": [
+        {
+          "code": "improving",
+          "label": "改善"
+        },
+        {
+          "code": "stable",
+          "label": "稳定"
+        },
+        {
+          "code": "pressured",
+          "label": "承压"
+        }
+      ],
+      "market_appetite": [
+        {
+          "code": "steady",
+          "label": "稳定"
+        },
+        {
+          "code": "weakening",
+          "label": "转弱"
+        },
+        {
+          "code": "declining",
+          "label": "下降"
+        },
+        {
+          "code": "unknown",
+          "label": "数据不足"
+        }
+      ],
+      "market_concentration": [
+        {
+          "code": "mega_cap_concentrated",
+          "label": "集中在权重股"
+        },
+        {
+          "code": "broadening_equal_weight",
+          "label": "扩散到等权"
+        },
+        {
+          "code": "balanced",
+          "label": "无明显集中"
+        },
+        {
+          "code": "unknown",
+          "label": "数据不足"
+        }
+      ],
+      "market_sentiment": [
+        {
+          "code": "calm",
+          "label": "平稳"
+        },
+        {
+          "code": "alert",
+          "label": "偏警戒"
+        },
+        {
+          "code": "tight",
+          "label": "偏紧"
+        },
+        {
+          "code": "unknown",
+          "label": "数据不足"
+        }
+      ],
+      "market_stance": [
+        {
+          "code": "active",
+          "label": "可以主动做"
+        },
+        {
+          "code": "defensive",
+          "label": "保持保守"
+        }
+      ],
+      "market_trend": [
+        {
+          "code": "uptrend",
+          "label": "上升"
+        },
+        {
+          "code": "downtrend",
+          "label": "下降"
+        },
+        {
+          "code": "sideways",
+          "label": "震荡"
+        },
+        {
+          "code": "insufficient_history",
+          "label": "历史不足"
+        },
+        {
+          "code": "not_applicable",
+          "label": "—"
+        }
+      ],
+      "momentum_trend_state": [
+        {
+          "code": "uptrend",
+          "label": "多头"
+        },
+        {
+          "code": "consolidation",
+          "label": "震荡"
+        },
+        {
+          "code": "broken",
+          "label": "破位"
+        }
+      ],
+      "plumbing_freshness_status": [
+        {
+          "code": "ok",
+          "label": "新鲜"
+        },
+        {
+          "code": "stale",
+          "label": "滞后"
+        },
+        {
+          "code": "missing",
+          "label": "缺失"
+        }
+      ],
+      "plumbing_percentile_status": [
+        {
+          "code": "ok",
+          "label": "有效"
+        },
+        {
+          "code": "insufficient_history",
+          "label": "历史样本不足"
+        },
+        {
+          "code": "not_applicable",
+          "label": "不适用"
+        }
+      ],
+      "positioning_crowd": [
+        {
+          "code": "crowded_long",
+          "label": "多头拥挤"
+        },
+        {
+          "code": "crowded_short",
+          "label": "空头拥挤"
+        }
+      ],
+      "price_band_metric": [
+        {
+          "code": "pe",
+          "label": "PE (TTM 总额口径)"
+        },
+        {
+          "code": "pb",
+          "label": "PB (市净率)"
+        },
+        {
+          "code": "ps",
+          "label": "PS (市销率)"
+        },
+        {
+          "code": "ev_sales",
+          "label": "EV / Sales"
+        },
+        {
+          "code": "normalized_pe",
+          "label": "常态化盈利 PE（5Y 中位净利率）"
+        }
+      ],
+      "price_band_zone": [
+        {
+          "code": "below_p20",
+          "label": "低于自身 5Y P20"
+        },
+        {
+          "code": "p20_to_p50",
+          "label": "自身 5Y P20–P50 区间"
+        },
+        {
+          "code": "p50_to_p80",
+          "label": "自身 5Y P50–P80 区间"
+        },
+        {
+          "code": "above_p80",
+          "label": "高于自身 5Y P80"
+        }
+      ],
+      "pullback_phase": [
+        {
+          "code": "none",
+          "label": "未激活"
+        },
+        {
+          "code": "drawdown",
+          "label": "下跌期"
+        },
+        {
+          "code": "rebound",
+          "label": "反弹期"
+        }
+      ],
+      "ratio_group": [
+        {
+          "code": "divergence",
+          "label": "大小盘与等权背离"
+        },
+        {
+          "code": "offense_defense",
+          "label": "进攻/防守比"
+        }
+      ],
+      "revision_direction": [
+        {
+          "code": "up",
+          "label": "上修"
+        },
+        {
+          "code": "flat",
+          "label": "持平"
+        },
+        {
+          "code": "down",
+          "label": "下修"
+        }
+      ],
+      "risk_conclusion": [
+        {
+          "code": "calm",
+          "label": "顺势"
+        },
+        {
+          "code": "vol_shock",
+          "label": "情绪性波动"
+        },
+        {
+          "code": "trend_weak",
+          "label": "趋势转弱"
+        },
+        {
+          "code": "correction",
+          "label": "调整进行中"
+        },
+        {
+          "code": "credit_stress",
+          "label": "信用压力"
+        },
+        {
+          "code": "risk_off",
+          "label": "多渠道同步承压"
+        },
+        {
+          "code": "unknown",
+          "label": "数据不足"
+        }
+      ],
+      "risk_state": [
+        {
+          "code": "normal",
+          "label": "正常"
+        },
+        {
+          "code": "alert",
+          "label": "警戒"
+        },
+        {
+          "code": "high",
+          "label": "高"
+        },
+        {
+          "code": "unknown",
+          "label": "数据不足"
+        }
+      ],
+      "rrg_quadrant": [
+        {
+          "code": "leading",
+          "label": "领先"
+        },
+        {
+          "code": "weakening",
+          "label": "转弱"
+        },
+        {
+          "code": "lagging",
+          "label": "落后"
+        },
+        {
+          "code": "improving",
+          "label": "改善"
+        }
+      ],
+      "scenario_case": [
+        {
+          "code": "bear",
+          "label": "悲观"
+        },
+        {
+          "code": "base",
+          "label": "基准"
+        },
+        {
+          "code": "bull",
+          "label": "乐观"
+        }
+      ],
+      "sector_scope": [
+        {
+          "code": "all",
+          "label": "全市场"
+        },
+        {
+          "code": "strong_xl",
+          "label": "仅强行业"
+        },
+        {
+          "code": "strong_themes",
+          "label": "仅强主题"
+        },
+        {
+          "code": "strong_any",
+          "label": "强行业或强主题"
+        }
+      ],
+      "sector_weighting_mode": [
+        {
+          "code": "etf",
+          "label": "直连 ETF"
+        },
+        {
+          "code": "capped_cw",
+          "label": "截尾市值加权"
+        },
+        {
+          "code": "equal_weight_fallback",
+          "label": "等权回退"
+        }
+      ],
+      "strategy_data_tier": [
+        {
+          "code": "tradeable_etf",
+          "label": "可交易 ETF"
+        },
+        {
+          "code": "untradeable_index",
+          "label": "不可交易指数"
+        },
+        {
+          "code": "synthetic_tr",
+          "label": "合成全收益背景"
+        }
+      ],
+      "strategy_leg_state": [
+        {
+          "code": "active_full",
+          "label": "满额持仓"
+        },
+        {
+          "code": "active_reduced",
+          "label": "降档持仓"
+        },
+        {
+          "code": "flat_signal_off",
+          "label": "信号空仓"
+        },
+        {
+          "code": "flat_filtered_out",
+          "label": "选股过滤空仓"
+        },
+        {
+          "code": "flat_stopped_atr",
+          "label": "ATR 追踪止损空仓"
+        },
+        {
+          "code": "flat_stopped_dd",
+          "label": "组合回撤止损空仓"
+        }
+      ],
+      "strategy_missing_reason": [
+        {
+          "code": "missing_symbol_bars",
+          "label": "缺少标的日线行情"
+        },
+        {
+          "code": "missing_benchmark_bars",
+          "label": "缺少基准日线行情"
+        },
+        {
+          "code": "non_aligned_symbol_dates",
+          "label": "多标的交易日历不对齐"
+        },
+        {
+          "code": "insufficient_warmup",
+          "label": "历史交易日不足原语预热窗口"
+        },
+        {
+          "code": "missing_dividend_coverage",
+          "label": "缺少覆盖全区间的分红核验"
+        },
+        {
+          "code": "unmatched_dividend_ex_date",
+          "label": "存在无对应日线的除息日"
+        },
+        {
+          "code": "missing_real_open",
+          "label": "缺少真实开盘价（平棒）"
+        },
+        {
+          "code": "atr_requires_real_range",
+          "label": "ATR 需要真实日内振幅"
+        },
+        {
+          "code": "missing_us3m_fixing",
+          "label": "缺少或过期的 US3M 定盘利率"
+        },
+        {
+          "code": "missing_event_timeline",
+          "label": "缺少上游事件时间线"
+        },
+        {
+          "code": "missing_event_metadata",
+          "label": "缺少上游事件正交元数据"
+        },
+        {
+          "code": "missing_macro_series",
+          "label": "缺少宏观序列数据"
+        },
+        {
+          "code": "collinear_event_in_vote",
+          "label": "投票组合中存在共线事件"
+        },
+        {
+          "code": "missing_signal_value",
+          "label": "评估窗口内存在缺失信号值"
+        },
+        {
+          "code": "no_overlapping_sessions",
+          "label": "标的之间无重叠交易日"
+        },
+        {
+          "code": "invalid_bar_data",
+          "label": "行情或分红数据非法（非正/无序）"
+        },
+        {
+          "code": "accounting_error",
+          "label": "收益核算或定容数值异常"
+        }
+      ],
+      "strategy_objective": [
+        {
+          "code": "risk_adjusted",
+          "label": "风险调整主动夏普"
+        },
+        {
+          "code": "drawdown",
+          "label": "回撤控制 Martin Ratio"
+        },
+        {
+          "code": "dip_buy",
+          "label": "择时抄底年化超额"
+        }
+      ],
+      "strategy_oos_status": [
+        {
+          "code": "oos_pass",
+          "label": "OOS 非矛盾通过"
+        },
+        {
+          "code": "oos_fail",
+          "label": "OOS 未通过"
+        },
+        {
+          "code": "insufficient_oos",
+          "label": "OOS 样本不足"
+        },
+        {
+          "code": "not_evaluated",
+          "label": "尚未评估 OOS"
+        }
+      ],
+      "strategy_price_basis": [
+        {
+          "code": "split_adj_div_unadj",
+          "label": "拆股复权原始交易价（不含分红）"
+        }
+      ],
+      "strategy_reason_code": [
+        {
+          "code": "regime_signal_on",
+          "label": "状态信号开启"
+        },
+        {
+          "code": "regime_signal_off",
+          "label": "状态信号关闭"
+        },
+        {
+          "code": "regime_ladder_step",
+          "label": "状态阶梯降档"
+        },
+        {
+          "code": "hysteresis_persist_hold",
+          "label": "确认期防抖保持"
+        },
+        {
+          "code": "hysteresis_min_hold",
+          "label": "最短持有期锁定"
+        },
+        {
+          "code": "selection_passed",
+          "label": "单腿准入通过"
+        },
+        {
+          "code": "selection_filtered",
+          "label": "单腿过滤剔除"
+        },
+        {
+          "code": "selection_top_k_excluded",
+          "label": "相对强度排名未入选"
+        },
+        {
+          "code": "selection_buffer_retained",
+          "label": "排名缓冲区保留持仓"
+        },
+        {
+          "code": "sizing_clipped",
+          "label": "单标的权重上限截断"
+        },
+        {
+          "code": "atr_trail_stopped",
+          "label": "触发单腿 ATR 追踪止损"
+        },
+        {
+          "code": "atr_trail_cooldown",
+          "label": "单腿 ATR 止损冷却中"
+        },
+        {
+          "code": "fixed_dd_stopped",
+          "label": "触发组合 Stage A 回撤止损"
+        },
+        {
+          "code": "fixed_dd_cooldown",
+          "label": "组合回撤止损冷却中"
+        },
+        {
+          "code": "event_ref_active",
+          "label": "上游事件窗生效"
+        },
+        {
+          "code": "rebalance_cadence_hold",
+          "label": "非再平衡日维持目标权重"
+        },
+        {
+          "code": "rebalance_band_hold",
+          "label": "权重变动低于再平衡阈值维持"
+        }
+      ],
+      "strategy_return_basis": [
+        {
+          "code": "total_return",
+          "label": "全收益（含分红）"
+        },
+        {
+          "code": "price_return_only",
+          "label": "仅价格收益（不含分红）"
+        }
+      ],
+      "strategy_verdict": [
+        {
+          "code": "descriptive",
+          "label": "描述性试算"
+        },
+        {
+          "code": "pass_dev",
+          "label": "Dev 通过"
+        },
+        {
+          "code": "fail_dev",
+          "label": "Dev 未通过"
+        },
+        {
+          "code": "fail_fdr",
+          "label": "FDR 未通过"
+        },
+        {
+          "code": "insufficient_oos",
+          "label": "OOS 样本不足"
+        },
+        {
+          "code": "fail_oos",
+          "label": "OOS 未通过"
+        },
+        {
+          "code": "promotable",
+          "label": "可晋升"
+        },
+        {
+          "code": "error",
+          "label": "执行异常"
+        }
+      ],
+      "stretch_null_reason": [
+        {
+          "code": "insufficient_obs",
+          "label": "有效观测不足"
+        },
+        {
+          "code": "stale",
+          "label": "数据滞后"
+        },
+        {
+          "code": "invalid_price",
+          "label": "价格异常"
+        },
+        {
+          "code": "incomplete_basket_membership",
+          "label": "篮子成分未全员上市"
+        }
+      ],
+      "theme_cluster": [
+        {
+          "code": "ai_infra",
+          "label": "AI底座"
+        },
+        {
+          "code": "software_frontier",
+          "label": "软件前沿"
+        },
+        {
+          "code": "consumer_defense",
+          "label": "消费防御"
+        },
+        {
+          "code": "cyclical_bio",
+          "label": "周期国防"
+        }
+      ],
+      "tier_benchmark_status": [
+        {
+          "code": "ok",
+          "label": "覆盖达标"
+        },
+        {
+          "code": "insufficient_universe",
+          "label": "覆盖不足"
+        }
+      ],
+      "warm_overall_status": [
+        {
+          "code": "ok",
+          "label": "全部预热成功"
+        },
+        {
+          "code": "degraded",
+          "label": "部分预热失败"
+        }
+      ],
+      "warm_screen_status": [
+        {
+          "code": "ok",
+          "label": "成功"
+        },
+        {
+          "code": "failed",
+          "label": "失败"
+        }
+      ],
+      "weekly_status": [
+        {
+          "code": "new_entrant",
+          "label": "本周新进"
+        },
+        {
+          "code": "sustained_leader",
+          "label": "持续领涨"
+        }
+      ]
+    }
+  },
+  "warnings": []
+}

@@ -1,0 +1,244 @@
+// 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+import type { IRange, Time } from 'lightweight-charts'
+import { useCallback, useMemo, useRef, useState } from 'react'
+import type { PlumbingPanel as PlumbingPanelData, PlumbingSeries } from '@/api/queries'
+import {
+  type ChartReadyHandle,
+  type ChartSeriesConfig,
+  LightweightChartWrapper,
+} from '@/components/charts/LightweightChartWrapper'
+import { MethodologyPopover, StatusBadge } from '@/components/Primitives'
+import { type ChartRange, filterPointsByRange } from '@/lib/chartRange'
+import { cn } from '@/lib/utils'
+import { FUNDING_STATE_STYLE } from '@/pages/market/marketFormat'
+
+const PERIOD_END_LABELS: Record<string, string> = {
+  year_end: '年末窗口',
+  quarter_end: '季末窗口',
+  month_end: '月末窗口',
+  tax_date: '美税日窗口',
+}
+
+export function PlumbingPanel({
+  data,
+  range,
+  embeddedInDisclosure = false,
+}: {
+  data: PlumbingPanelData
+  range: ChartRange
+  embeddedInDisclosure?: boolean
+}) {
+  const { summary, leverage_legend: legend } = data
+  const st = FUNDING_STATE_STYLE[summary.funding_state]
+  const byKey = useMemo(() => new Map<string, PlumbingSeries>(data.series.map((s) => [s.key, s])), [data.series])
+
+  const [hoveredTime, setHoveredTime] = useState<string | null>(null)
+  const handlesRef = useRef<Map<string, ChartReadyHandle>>(new Map())
+  const rangeUnsubsRef = useRef<Map<string, () => void>>(new Map())
+  const syncingCrosshairRef = useRef(false)
+  const syncingRangeRef = useRef(false)
+
+  const handleChartReady = useCallback((paneId: string, handle: ChartReadyHandle | null) => {
+    const prevUnsub = rangeUnsubsRef.current.get(paneId)
+    if (prevUnsub) {
+      prevUnsub()
+      rangeUnsubsRef.current.delete(paneId)
+    }
+    if (!handle) {
+      handlesRef.current.delete(paneId)
+      return
+    }
+    handlesRef.current.set(paneId, handle)
+    const ts = handle.chart.timeScale?.()
+    if (ts && typeof ts.applyOptions === 'function') {
+      try {
+        ts.applyOptions({ rightOffset: 4 })
+      } catch {
+        // Safe under partial test mocks.
+      }
+    }
+    if (ts && typeof ts.subscribeVisibleTimeRangeChange === 'function') {
+      const onTimeRange = (nextRange: IRange<Time> | null) => {
+        if (!nextRange || syncingRangeRef.current || handle.isUpdatingData?.()) return
+        if (String(nextRange.from) > String(nextRange.to)) return
+        syncingRangeRef.current = true
+        try {
+          for (const [otherId, other] of handlesRef.current.entries()) {
+            if (otherId === paneId) continue
+            const otherTs = other.chart.timeScale?.()
+            if (!otherTs || typeof otherTs.setVisibleRange !== 'function') continue
+            try {
+              otherTs.setVisibleRange(nextRange)
+            } catch {
+              // Ignore non-overlapping ranges safely.
+            }
+          }
+        } finally {
+          syncingRangeRef.current = false
+        }
+      }
+      ts.subscribeVisibleTimeRangeChange(onTimeRange)
+      rangeUnsubsRef.current.set(paneId, () => {
+        ts.unsubscribeVisibleTimeRangeChange?.(onTimeRange)
+      })
+    }
+  }, [])
+
+  const handleCrosshairFromPane = useCallback((sourcePaneId: string, time: string | null) => {
+    if (syncingCrosshairRef.current) return
+    syncingCrosshairRef.current = true
+    try {
+      setHoveredTime(time)
+      for (const [otherId, other] of handlesRef.current.entries()) {
+        if (otherId === sourcePaneId) continue
+        if (!time || !other.leadSeries) {
+          other.chart.clearCrosshairPosition?.()
+          continue
+        }
+        const val = other.byTime.get(time)
+        if (val != null) {
+          other.chart.setCrosshairPosition?.(val, time as Time, other.leadSeries)
+        } else {
+          other.chart.clearCrosshairPosition?.()
+        }
+      }
+    } finally {
+      syncingCrosshairRef.current = false
+    }
+  }, [])
+
+  // Only render the 2 plumbing-unique charts (BAA10Y & Fed H.4.1 live in MacroChartsTab without duplication).
+  const panes = useMemo<
+    readonly {
+      id: string
+      title: string
+      emptyMessage: string
+      series: ChartSeriesConfig[]
+    }[]
+  >(() => {
+    const pts = (k: string) =>
+      filterPointsByRange(
+        (byKey.get(k)?.history ?? []).map((p) => ({ time: p.date, value: p.value })),
+        range,
+      )
+    return [
+      {
+        id: 'plumbing-sofr-iorb',
+        title: 'SOFR − IORB 利差与 5 日中位 (bp)',
+        emptyMessage: '暂无 SOFR / IORB / IOER 历史序列',
+        series: [
+          { id: 'sofr-iorb', label: 'SOFR−IORB (bp)', kind: 'line', data: pts('SOFR_IORB_BP'), formatValue: (v) => `${v.toFixed(1)} bp` },
+          {
+            id: 'sofr-iorb-5d',
+            label: '5日中位 (bp)',
+            kind: 'line',
+            data: filterPointsByRange(
+              (data.sofr_iorb_5d_median_history ?? []).map((p) => ({ time: p.date, value: p.value })),
+              range,
+            ),
+            formatValue: (v) => `${v.toFixed(1)} bp`,
+          },
+        ],
+      },
+      {
+        id: 'plumbing-nfci-leverage',
+        title: 'ANFCI & NFCILEVERAGE (Z 分数 · >0 紧绷 / <0 宽松)',
+        emptyMessage: '暂无 ANFCI / NFCILEVERAGE 历史序列',
+        series: [
+          { id: 'anfci', label: 'ANFCI', kind: 'line', data: pts('ANFCI'), formatValue: (v) => v.toFixed(2) },
+          { id: 'nfcileverage', label: 'NFCILEVERAGE', kind: 'line', data: pts('NFCILEVERAGE'), formatValue: (v) => v.toFixed(2) },
+        ],
+      },
+    ]
+  }, [byKey, data.sofr_iorb_5d_median_history, range])
+
+  const periodEnd = summary.is_period_end_window
+    ? (PERIOD_END_LABELS[summary.period_end_reason ?? ''] ?? '期末/税日窗口')
+    : null
+  const missing = summary.missing_inputs ?? []
+  const stale = summary.stale_inputs ?? []
+  const isStressed = summary.funding_state === 'stressed'
+
+  return (
+    <section
+      id={embeddedInDisclosure ? undefined : 'plumbing'}
+      aria-label="流动性与融资环境"
+      className={cn(
+        'flex flex-col gap-3',
+        !embeddedInDisclosure && 'tb-plate p-4',
+        !embeddedInDisclosure && isStressed && 'tb-glow-stress',
+      )}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5 text-xs">
+        <div className="flex flex-wrap items-center gap-2">
+          <h3 className="text-table font-semibold text-primary">流动性与融资环境</h3>
+          <StatusBadge tone={st.tone}>
+            <span className={cn('h-1.5 w-1.5 rounded-full', st.dot)} aria-hidden="true" />
+            <span>{st.label}</span>
+          </StatusBadge>
+          {periodEnd && <span className="text-xs text-warn">{periodEnd}（排除单日 SRF 毛刺）</span>}
+          <span className="text-secondary">仅作宏观流动性环境观测，非择时或交易信号</span>
+        </div>
+        <div className="flex items-center gap-2 text-muted tabular-nums">
+          <span className="font-mono">截至 {data.as_of ?? '—'}</span>
+          <MethodologyPopover
+            label="口径"
+            title="流动性管道分档与因果滞后口径"
+            items={[
+              {
+                label: '机械分档标准',
+                detail:
+                  '资金充裕（5日中位 ≤ 0bp 且非期末 SRF = 0）；边际收紧（0 < 5日中位 ≤ 5bp 或 ON RRP < $50B 且准备金 13 周下行）；融资承压（5日中位 > 5bp 或非期末 SRF > $0.5B）；缺数或滞后显示数据不足。',
+              },
+              {
+                label: '非预测性边界',
+                detail: `${data.predictive_validity ? `${data.predictive_validity} · ` : ''}管道水位仅作客观描述性观测（规则 ${data.methodology_version}），严禁加减构造合成净流动性指数。`,
+              },
+            ]}
+          />
+        </div>
+      </div>
+
+      <section aria-label="NFCILEVERAGE 符号图例" className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2 text-xs text-secondary">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="font-medium text-primary">NFCILEVERAGE 符号说明：</span>
+          <span className="text-neg">{legend.positive_meaning}</span>
+          <span className="text-pos">{legend.negative_meaning}</span>
+        </div>
+        <span className="text-muted">{legend.methodology_caveat}</span>
+      </section>
+
+      <div className="grid gap-3 lg:grid-cols-2">
+        {panes.map((pane) => (
+          <figure key={pane.id} className="flex min-w-0 flex-col gap-1 px-0.5">
+            <LightweightChartWrapper
+              frameless
+              series={pane.series}
+              height={224}
+              scaleMargins={{ top: 0.16, bottom: 0.14 }}
+              rightPriceScaleMinWidth={64}
+              showTimeAxis
+              paneTitle={pane.title}
+              externalCrosshairTime={hoveredTime}
+              onCrosshairTimeChange={(t) => handleCrosshairFromPane(pane.id, t)}
+              onChartReady={(h) => handleChartReady(pane.id, h)}
+              emptyMessage={pane.emptyMessage}
+              testId={`synced-pane-${pane.id}`}
+            />
+          </figure>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2 text-xs text-muted">
+        <span>{data.balance_sheet_note}</span>
+        {(missing.length > 0 || stale.length > 0) && (
+          <span className="tabular-nums">
+            {missing.length > 0 && `缺失：${missing.join('、')}`}
+            {missing.length > 0 && stale.length > 0 && ' · '}
+            {stale.length > 0 && `滞后：${stale.join('、')}`}
+          </span>
+        )}
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,18 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.local/
+private/
+.cursor/permissions.json
+.cursor/sandbox.json
+/data/
+/ibkr-sync/
+*.log
+node_modules/
+dist/
+.vite/
